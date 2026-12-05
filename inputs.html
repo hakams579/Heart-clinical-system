@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Input - Heart Treatment System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-heart-pulse me-2"></i>
+                Heart Treatment System
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="dashboard.html">Dashboard</a>
+                <a class="nav-link" href="#" id="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Patient Information Input</h2>
+                    <div class="text-muted">
+                        <i class="bi bi-person-circle me-2"></i>
+                        <span id="user-name">Dr. User</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-clipboard-data me-2"></i>Patient Clinical Data</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="patient-form">
+                            <div class="row g-3">
+                                <!-- Basic Information -->
+                                <div class="col-12">
+                                    <h6 class="text-primary border-bottom pb-2">Basic Information</h6>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label for="patientId" class="form-label">Patient ID</label>
+                                    <input type="text" class="form-control" id="patientId" placeholder="Auto-generated" readonly>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label for="age" class="form-label">Age <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="age" min="18" max="120" required>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="sex" class="form-label">Sex <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="sex" required>
+                                        <option value="" selected disabled>Select</option>
+                                        <option value="1">Male</option>
+                                        <option value="0">Female</option>
+                                    </select>
+                                </div>
+
+                                <!-- Medical Conditions -->
+                                <div class="col-12 mt-4">
+                                    <h6 class="text-primary border-bottom pb-2">Medical Conditions</h6>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="anaemia" class="form-label">Anaemia <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="anaemia" required>
+                                        <option value="" selected disabled>Select</option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="diabetes" class="form-label">Diabetes <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="diabetes" required>
+                                        <option value="" selected disabled>Select</option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="high_blood_pressure" class="form-label">High Blood Pressure <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="high_blood_pressure" required>
+                                        <option value="" selected disabled>Select</option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="smoking" class="form-label">Smoking <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="smoking" required>
+                                        <option value="" selected disabled>Select</option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+
+                                <!-- Laboratory Values -->
+                                <div class="col-12 mt-4">
+                                    <h6 class="text-primary border-bottom pb-2">Laboratory Values</h6>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="creatinine_phosphokinase" class="form-label">Creatinine Phosphokinase (CPK) <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="creatinine_phosphokinase" required>
+                                        <span class="input-group-text">mcg/L</span>
+                                    </div>
+                                    <div class="form-text">Normal range: 10-120 mcg/L</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="platelets" class="form-label">Platelets <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="platelets" required>
+                                        <span class="input-group-text">kiloplatelets/mL</span>
+                                    </div>
+                                    <div class="form-text">Normal range: 150-450 kiloplatelets/mL</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="serum_creatinine" class="form-label">Serum Creatinine <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="number" step="0.1" class="form-control" id="serum_creatinine" required>
+                                        <span class="input-group-text">mg/dL</span>
+                                    </div>
+                                    <div class="form-text">Normal range: 0.6-1.2 mg/dL</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="serum_sodium" class="form-label">Serum Sodium <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="serum_sodium" required>
+                                        <span class="input-group-text">mEq/L</span>
+                                    </div>
+                                    <div class="form-text">Normal range: 136-145 mEq/L</div>
+                                </div>
+
+                                <!-- Cardiac Function -->
+                                <div class="col-12 mt-4">
+                                    <h6 class="text-primary border-bottom pb-2">Cardiac Function</h6>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="ejection_fraction" class="form-label">Ejection Fraction <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="ejection_fraction" min="10" max="80" required>
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    <div class="form-text">Percentage of blood leaving the heart at each contraction</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="time" class="form-label">Follow-up Period <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="time" required>
+                                        <span class="input-group-text">days</span>
+                                    </div>
+                                    <div class="form-text">Duration of follow-up period</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                                <button type="button" class="btn btn-outline-secondary" id="clear-form">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>Clear Form
+                                </button>
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-cpu me-2"></i>Analyze Patient Data
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar with model selection -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0"><i class="bi bi-cpu me-2"></i>ML Model Selection</h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted">Select which machine learning model to use for analysis:</p>
+                        
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="modelType" id="modelLogistic" value="logisticRegression" checked>
+                            <label class="form-check-label" for="modelLogistic">
+                                <strong>Logistic Regression</strong>
+                                <div class="small text-muted">Good baseline model with high interpretability</div>
+                            </label>
+                        </div>
+                        
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="modelType" id="modelSVM" value="svm">
+                            <label class="form-check-label" for="modelSVM">
+                                <strong>Support Vector Machine (SVM)</strong>
+                                <div class="small text-muted">Effective for complex decision boundaries</div>
+                            </label>
+                        </div>
+                        
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="modelType" id="modelRF" value="randomForest">
+                            <label class="form-check-label" for="modelRF">
+                                <strong>Random Forest</strong>
+                                <div class="small text-muted">Ensemble method with high accuracy</div>
+                            </label>
+                        </div>
+                        
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="modelType" id="modelXGB" value="xgboost">
+                            <label class="form-check-label" for="modelXGB">
+                                <strong>XGBoost</strong>
+                                <div class="small text-muted">Advanced gradient boosting for highest accuracy</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0"><i class="bi bi-lightbulb me-2"></i>Clinical Guidelines</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <h6 class="text-primary">Ejection Fraction</h6>
+                            <ul class="small">
+                                <li>Normal: ≥50%</li>
+                                <li>Mildly reduced: 40-49%</li>
+                                <li>Moderately reduced: 30-39%</li>
+                                <li>Severely reduced: <30%</li>
+                            </ul>
+                        </div>
+                        <div class="mb-3">
+                            <h6 class="text-primary">Creatinine Levels</h6>
+                            <ul class="small">
+                                <li>Normal: 0.6-1.2 mg/dL</li>
+                                <li>Mild elevation: 1.3-1.9 mg/dL</li>
+                                <li>Moderate elevation: 2.0-3.9 mg/dL</li>
+                                <li>Severe elevation: ≥4.0 mg/dL</li>
+                            </ul>
+                        </div>
+                        <div class="alert alert-warning small">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Ensure all values are accurate as they directly impact treatment recommendations.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/models.js"></script>
+    <script src="js/inputs.js"></script>
+</body>
+</html>
